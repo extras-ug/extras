@@ -1,4 +1,6 @@
 /* Multi-page navigation and shared interior-page layout. */
+.brand-photo { width: 44px; height: 44px; margin-right: 10px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.footer-brand .brand-photo { width: 36px; height: 36px; }
 .site-header nav a[aria-current="page"] { color: var(--gold-light); }
 .site-header nav a { white-space: nowrap; }
 .page-link-wrap { margin-top: 30px; text-align: center; }
@@ -15,6 +17,7 @@
 .inner-callout p { color: var(--muted); margin: 0 0 24px; }
 @media (max-width: 600px) {
   .site-header { height: auto; min-height: 70px; padding: 10px 5%; flex-wrap: wrap; row-gap: 8px; }
+  .brand-photo { width: 36px; height: 36px; margin-right: 7px; }
   .site-header nav { display: flex; flex: 1 0 100%; order: 3; justify-content: center; gap: clamp(14px, 5vw, 28px); padding: 5px 0 7px; }
   .site-header nav a { font-size: 12px; }
   .inner-page { padding-top: 28px; }
