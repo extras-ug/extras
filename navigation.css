@@ -1,0 +1,24 @@
+/* Multi-page navigation and shared interior-page layout. */
+.site-header nav a[aria-current="page"] { color: var(--gold-light); }
+.site-header nav a { white-space: nowrap; }
+.page-link-wrap { margin-top: 30px; text-align: center; }
+.inner-page { min-height: 65vh; padding-top: 72px; }
+.inner-hero { max-width: 1180px; margin: 0 auto; padding: 48px 7% 56px; }
+.inner-hero h1 { margin: 12px 0 18px; font-size: clamp(42px, 7vw, 78px); line-height: 1.04; letter-spacing: -2px; }
+.inner-hero h1 span, .inner-about h2 span, .inner-callout h2 span { color: var(--gold); }
+.inner-hero > p:last-child { max-width: 620px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+.inner-services { padding-top: 16px; }
+.inner-about { padding-top: 50px; padding-bottom: 90px; }
+.inner-contact { padding-top: 18px; padding-bottom: 90px; }
+.inner-callout { max-width: 1040px; margin: 20px auto 90px; padding: 48px; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.inner-callout h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); }
+.inner-callout p { color: var(--muted); margin: 0 0 24px; }
+@media (max-width: 600px) {
+  .site-header { height: auto; min-height: 70px; padding: 10px 5%; flex-wrap: wrap; row-gap: 8px; }
+  .site-header nav { display: flex; flex: 1 0 100%; order: 3; justify-content: center; gap: clamp(14px, 5vw, 28px); padding: 5px 0 7px; }
+  .site-header nav a { font-size: 12px; }
+  .inner-page { padding-top: 28px; }
+  .inner-hero { padding: 36px 6% 34px; }
+  .inner-hero h1 { letter-spacing: -1px; }
+  .inner-callout { margin: 10px 5% 60px; padding: 32px 20px; }
+}
