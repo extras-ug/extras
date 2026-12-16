@@ -1,481 +1,1134 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-UG">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elijah Technologies | IT, Software & Digital Services</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Elijah Technologies | Technology That Moves You Forward</title>
+
+<meta name="description" content="Elijah Technologies provides website development, software, IT support, networking, graphic design and digital solutions in Kampala, Uganda.">
+
 <meta name="google-site-verification" content="qc3ZRb3_hKuadeXZKEFq18otnSXyt8RzTJM1Pz5e-LA">
-<meta name="description" content="Elijah Technologies offers technology, software, computer and digital services in Kampala, Uganda.">
-<meta name="robots" content="index,follow">
+
 <link rel="canonical" href="https://extras-ug.github.io/extras/">
-<meta name="theme-color" content="#101010">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="navigation.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-.payment-section {
-  padding: 70px 6%;
-  background: #f4f5f7;
-  color: #172033;
+:root {
+  --gold: #f5b82e;
+  --gold-light: #ffda76;
+  --dark: #050b18;
+  --dark2: #0c1730;
+  --white: #ffffff;
+  --muted: #aab5ca;
 }
-.payment-heading { text-align:center; margin-bottom:35px; }
-.product-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-  max-width:1100px;
-  margin:auto;
-}
-.product-card {
-  background:white;
-  border:1px solid #e2e7ef;
-  border-radius:15px;
-  padding:22px;
-  box-shadow:0 8px 25px #1720330d;
-}
-.product-card h3 { margin:10px 0; }
-.product-card p { color:#687386; line-height:1.5; }
-.product-price { font-weight:800; font-size:20px; margin:18px 0; }
-.buy-button {
-  width:100%;
-  border:0;
-  padding:13px;
-  border-radius:9px;
-  background:#1457d9;
-  color:white;
-  font-weight:700;
-  cursor:pointer;
-}
-.buy-button:disabled { opacity:.6; cursor:wait; }
 
-.checkout {
-  max-width:620px;
-  margin:45px auto 0;
-  background:white;
-  padding:25px;
-  border-radius:16px;
-  border:1px solid #e2e7ef;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.checkout label {
-  display:block;
-  margin:14px 0 7px;
-  font-weight:650;
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
 }
-.checkout input {
-  width:100%;
-  padding:12px;
-  border:1px solid #cfd7e4;
-  border-radius:9px;
-  font:inherit;
+
+a { text-decoration: none; color: inherit; }
+
+button, input { font: inherit; }
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
 }
-.checkout button {
-  width:100%;
-  margin-top:20px;
-  padding:14px;
-  background:#1457d9;
-  color:white;
-  border:0;
-  border-radius:9px;
-  font-weight:700;
-  cursor:pointer;
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,11,24,.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff18;
 }
-.checkout button:disabled { opacity:.6; cursor:wait; }
-.payment-notice {
-  background:#fff7e6;
-  padding:13px;
-  border-radius:9px;
-  font-size:13px;
-  line-height:1.5;
-  margin-top:15px;
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
-#paymentOutput {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  background:#101827;
-  color:#e5edf9;
-  padding:15px;
-  border-radius:10px;
-  min-height:60px;
-  font-size:13px;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 1px;
 }
-@media(max-width:520px) {
-  .checkout { padding:18px; }
+
+.logo-icon {
+  color: var(--gold);
+  font-size: 43px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.logo span:last-child b { color: var(--gold); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: #dce4f4;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.whatsapp {
+  background: #079b45;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid #ffffff30;
+  background: transparent;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg,#050b18 5%,#050b18e8 40%,#050b1850 100%),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.hero-content {
+  max-width: 680px;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px,6vw,76px);
+  line-height: 1.06;
+  font-weight: 900;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero p.description {
+  color: #d5dfef;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 580px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 16px 26px;
+  border-radius: 35px;
+  font-weight: 800;
+  display: inline-block;
+  transition: .3s;
+}
+
+.btn-gold {
+  color: #101010;
+  background: linear-gradient(120deg,var(--gold-light),#e99d0b);
+}
+
+.btn-outline {
+  border: 1px solid white;
+  color: white;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+/* GENERAL SECTIONS */
+
+section { scroll-margin-top: 85px; }
+
+.section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title .eyebrow { margin-bottom: 12px; }
+
+.section-title h2 {
+  font-size: clamp(30px,4vw,45px);
+  margin-bottom: 13px;
+}
+
+.section-title h2 span { color: var(--gold); }
+
+.section-title p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* SERVICES */
+
+.services { background: #081126; }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.service-card {
+  overflow: hidden;
+  background: #111f3b;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+  transition: .35s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.service-card img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+}
+
+.service-content { padding: 20px; }
+
+.service-content h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.service-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* PRODUCTS */
+
+.products {
+  background:
+    radial-gradient(circle at 50% 0%,#172b4c 0%,transparent 60%),
+    #050b18;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: #101d36;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 40px #0006;
+}
+
+.product-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.product-content { padding: 23px; }
+
+.product-content h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.product-content p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
+}
+
+.price {
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 22px;
+  margin: 20px 0;
+}
+
+.buy-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg,var(--gold-light),#e99d0b);
+  color: #101010;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.buy-button:hover { filter: brightness(1.1); }
+
+/* CHECKOUT */
+
+.checkout-section {
+  background: #f5f6fa;
+  color: #101a30;
+  padding: 85px 0;
+}
+
+.checkout-box {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  max-width: 1050px;
+  margin: auto;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #07152b20;
+}
+
+.checkout-info {
+  padding: 40px;
+  background: #0c1730;
+  color: white;
+}
+
+.checkout-info img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.checkout-info h2 {
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.checkout-info p {
+  color: #c2cce0;
+  line-height: 1.8;
+}
+
+.trust-list {
+  margin-top: 25px;
+  line-height: 2.2;
+  font-size: 14px;
+}
+
+.checkout-form { padding: 40px; }
+
+.checkout-form h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.checkout-form .sub {
+  color: #6b7486;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d7dce5;
+  border-radius: 9px;
+  outline: none;
+  color: #172033;
+  background: white;
+}
+
+.field input:focus {
+  border-color: #d99c17;
+  box-shadow: 0 0 0 3px #f5b82e22;
+}
+
+.field input[readonly] {
+  background: #f1f3f7;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(120deg,#ffd66c,#e8a10d);
+  color: #111;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.checkout-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.secure-text {
+  text-align: center;
+  color: #198443;
+  font-size: 12px;
+  margin-top: 17px;
+}
+
+#paymentStatus {
+  display: none;
+  padding: 15px;
+  margin-top: 18px;
+  border-radius: 10px;
+  background: #edf5ff;
+  color: #173b70;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+#paymentStatus.show { display: block; }
+
+/* ABOUT */
+
+.about {
+  background: #0a1428;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.about-copy h2 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-copy h2 span { color: var(--gold); }
+
+.about-copy p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: linear-gradient(120deg,#121f39,#060d1b);
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.contact h2 span { color: var(--gold); }
+
+.contact p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+  background: #030813;
+  border-top: 1px solid #ffffff20;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .service-grid { grid-template-columns: repeat(2,1fr); }
+  .product-grid { grid-template-columns: repeat(2,1fr); }
+  .checkout-box { grid-template-columns: 1fr; }
+  .about-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width:650px) {
+  .navbar { min-height: 68px; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #081126;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav.open { display: flex; }
+  .menu-toggle { display: block; }
+  .navbar > .whatsapp { display: none; }
+  .hero { min-height: 540px; }
+  .hero-content { padding: 75px 0; }
+  .service-grid, .product-grid { grid-template-columns: 1fr; }
+  .checkout-info, .checkout-form { padding: 25px; }
+  .footer-inner { flex-direction: column; text-align: center; }
 }
 </style>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"ComputerStore",
-  "name":"Elijah Technologies",
-  "url":"https://extras-ug.github.io/extras/",
-  "telephone":"+256732884216",
-  "email":"elijahnabimanya80@gmail.com",
-  "address":{
-    "@type":"PostalAddress",
-    "addressLocality":"Kampala",
-    "addressCountry":"UG"
-  }
-}
-</script>
 </head>
 
 <body>
 
-<header class="site-header">
-  <a class="brand" href="index.html">
-    <span class="brand-mark">E</span>
-    <span>ELIJAH <b>TECHNOLOGIES</b></span>
-  </a>
+<header>
+  <div class="container navbar">
 
-  <nav aria-label="Main navigation">
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#products">Products</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <a href="#home" class="logo">
+      <span class="logo-icon">E</span>
+      <span>ELIJAH<br><b>TECHNOLOGIES</b></span>
+    </a>
 
-  <a class="header-cta" href="https://wa.me/256732884216">Talk to us ↗</a>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="whatsapp" href="https://wa.me/256732884216">
+      WhatsApp ↗
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      ☰
+    </button>
+
+  </div>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
-  <div class="hero-content">
-    <p class="eyebrow">TECHNOLOGY · DESIGN · IT SOLUTIONS</p>
-    <h1>Technology that moves <span>you forward.</span></h1>
-    <p class="hero-copy">
-      Practical technology solutions for people, businesses and ideas.
-      From software and websites to computer services and digital creativity.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="https://wa.me/256732884216">Get in touch ↗</a>
-      <a class="btn btn-outline" href="#services">Explore services →</a>
+  <div class="container">
+    <div class="hero-content">
+
+      <p class="eyebrow">TECHNOLOGY · DESIGN · INNOVATION</p>
+
+      <h1>
+        Technology that moves
+        <span>you forward.</span>
+      </h1>
+
+      <p class="description">
+        Innovative IT solutions, creative services and reliable
+        technology support for businesses and individuals in Kampala, Uganda.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-gold">Explore Services →</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+
     </div>
-    <p class="hero-location">Kampala, Uganda · Serving businesses and individuals</p>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="orbit orbit-one"></div>
-    <div class="orbit orbit-two"></div>
-    <div class="core">E<span>TECH</span></div>
-    <span class="art-label label-top">DIGITAL SYSTEMS</span>
-    <span class="art-label label-bottom">INNOVATION / 01</span>
   </div>
 </section>
+
+<!-- SERVICES -->
 
 <section class="section services" id="services">
-  <div class="section-heading">
-    <p class="eyebrow">WHAT WE DO</p>
-    <h2>Our services</h2>
-    <p>Technology and creative services to help you build, connect and grow.</p>
-  </div>
+  <div class="container">
 
-  <div class="service-grid">
-    <article class="service-card">
-      <span class="service-number">01</span>
-      <h3>Website Development</h3>
-      <p>Responsive websites for businesses and individuals.</p>
-    </article>
-    <article class="service-card">
-      <span class="service-number">02</span>
-      <h3>Software Development</h3>
-      <p>Custom software and digital tools.</p>
-    </article>
-    <article class="service-card">
-      <span class="service-number">03</span>
-      <h3>Computer Services</h3>
-      <p>Computer support, troubleshooting and maintenance.</p>
-    </article>
-    <article class="service-card">
-      <span class="service-number">04</span>
-      <h3>Networking &amp; Installation</h3>
-      <p>Network setup and connectivity solutions.</p>
-    </article>
-    <article class="service-card">
-      <span class="service-number">05</span>
-      <h3>Graphic Design &amp; Photoshop</h3>
-      <p>Visual design and image editing.</p>
-    </article>
-    <article class="service-card">
-      <span class="service-number">06</span>
-      <h3>Video Editing</h3>
-      <p>Video editing and digital content production.</p>
-    </article>
-    <article class="service-card">
-      <span class="service-number">07</span>
-      <h3>Computer Training</h3>
-      <p>Practical computer skills and training.</p>
-    </article>
+    <div class="section-title">
+      <p class="eyebrow">WHAT WE DO</p>
+      <h2>Our <span>Services</span></h2>
+      <p>Everything you need for your digital success.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Website development">
+        <div class="service-content">
+          <h3>Website Development</h3>
+          <p>Professional, responsive websites for businesses and individuals.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Software development">
+        <div class="service-content">
+          <h3>Software Development</h3>
+          <p>Custom applications and software solutions.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="Computer services">
+        <div class="service-content">
+          <h3>Computer Services</h3>
+          <p>Computer maintenance, repair and technical support.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Networking">
+        <div class="service-content">
+          <h3>Networking & Installation</h3>
+          <p>Network configuration, installation and connectivity.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Graphic design">
+        <div class="service-content">
+          <h3>Graphic Design & Photoshop</h3>
+          <p>Creative graphics, branding and professional image editing.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="Video editing">
+        <div class="service-content">
+          <h3>Video Editing</h3>
+          <p>Video production and digital content editing.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Computer training">
+        <div class="service-content">
+          <h3>Computer Training</h3>
+          <p>Practical digital skills and computer education.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Technology consulting">
+        <div class="service-content">
+          <h3>IT Consultation</h3>
+          <p>Technology guidance and digital transformation support.</p>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<!-- PRODUCT CATALOGUE -->
-<section class="payment-section" id="products">
+<!-- PRODUCTS -->
 
-  <div class="payment-heading">
-    <p class="eyebrow">SHOP WITH ELIJAH TECHNOLOGIES</p>
-    <h2>Our Products &amp; Services</h2>
-    <p>Select an item to start checkout and make payment through OBPAY.</p>
-  </div>
+<section class="section products" id="products">
+  <div class="container">
 
-  <div class="product-grid">
-
-    <!-- EDIT THESE SAMPLE PRODUCTS AND PRICES -->
-    <article class="product-card">
-      <h3>Website Development</h3>
-      <p>Professional website development service.</p>
-      <div class="product-price">UGX 100,000</div>
-      <button class="buy-button"
-        onclick="selectProduct('website-development', 'Website Development', 100000)">
-        Buy Now
-      </button>
-    </article>
-
-    <article class="product-card">
-      <h3>Software Development</h3>
-      <p>Custom software development service.</p>
-      <div class="product-price">UGX 150,000</div>
-      <button class="buy-button"
-        onclick="selectProduct('software-development', 'Software Development', 150000)">
-        Buy Now
-      </button>
-    </article>
-
-    <article class="product-card">
-      <h3>Computer Services</h3>
-      <p>Computer support and maintenance.</p>
-      <div class="product-price">UGX 50,000</div>
-      <button class="buy-button"
-        onclick="selectProduct('computer-services', 'Computer Services', 50000)">
-        Buy Now
-      </button>
-    </article>
-
-    <article class="product-card">
-      <h3>Graphic Design</h3>
-      <p>Graphic design and Photoshop services.</p>
-      <div class="product-price">UGX 30,000</div>
-      <button class="buy-button"
-        onclick="selectProduct('graphic-design', 'Graphic Design', 30000)">
-        Buy Now
-      </button>
-    </article>
-
-  </div>
-
-  <div class="checkout" id="checkout">
-    <h2>Checkout</h2>
-    <p id="selectedProduct">Select a product above to begin.</p>
-
-    <form id="paymentForm">
-
-      <label for="customerName">Customer name</label>
-      <input id="customerName" required autocomplete="name">
-
-      <label for="customerPhone">Phone number</label>
-      <input id="customerPhone" value="256732884216"
-        required autocomplete="tel">
-
-      <label for="customerEmail">Email address</label>
-      <input id="customerEmail" type="email"
-        value="elijahnabimanya80@gmail.com"
-        required autocomplete="email">
-
-      <label for="paymentAmount">Amount (UGX)</label>
-      <input id="paymentAmount" type="number" min="1" step="1" readonly required>
-
-      <label for="paymentReference">Transaction reference</label>
-      <input id="paymentReference" readonly required>
-
-      <button id="payButton" type="submit" disabled>
-        Select a product first
-      </button>
-    </form>
-
-    <div class="payment-notice">
-      <strong>Live payment warning:</strong>
-      Proceeding sends a real payment collection request.
-      Only continue when the customer is ready to authorize payment.
-      Do not repeatedly submit a failed or pending request.
+    <div class="section-title">
+      <p class="eyebrow">SHOP WITH US</p>
+      <h2>Featured <span>Products & Services</span></h2>
+      <p>Choose an offering and proceed to secure checkout.</p>
     </div>
 
-    <h3>Payment response</h3>
-    <pre id="paymentOutput">Waiting for product selection.</pre>
+    <div class="product-grid">
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Website development">
+        <div class="product-content">
+          <h3>Website Development</h3>
+          <p>Professional website design and development.</p>
+          <div class="price">UGX 100,000</div>
+          <button class="buy-button" onclick="selectProduct('website-development','Website Development',100000)">
+            Choose Service →
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Software solutions">
+        <div class="product-content">
+          <h3>Software Development</h3>
+          <p>Custom software and application development.</p>
+          <div class="price">UGX 150,000</div>
+          <button class="buy-button" onclick="selectProduct('software-development','Software Development',150000)">
+            Choose Service →
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85" alt="Computer support">
+        <div class="product-content">
+          <h3>Computer Services</h3>
+          <p>Computer support and maintenance services.</p>
+          <div class="price">UGX 50,000</div>
+          <button class="buy-button" onclick="selectProduct('computer-services','Computer Services',50000)">
+            Choose Service →
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=85" alt="Graphic design">
+        <div class="product-content">
+          <h3>Graphic Design</h3>
+          <p>Professional graphic design and Photoshop.</p>
+          <div class="price">UGX 30,000</div>
+          <button class="buy-button" onclick="selectProduct('graphic-design','Graphic Design',30000)">
+            Choose Service →
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Networking">
+        <div class="product-content">
+          <h3>Networking</h3>
+          <p>Network installation and configuration.</p>
+          <div class="price">UGX 75,000</div>
+          <button class="buy-button" onclick="selectProduct('networking','Networking & Installation',75000)">
+            Choose Service →
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85" alt="Video editing">
+        <div class="product-content">
+          <h3>Video Editing</h3>
+          <p>Professional video editing and production.</p>
+          <div class="price">UGX 40,000</div>
+          <button class="buy-button" onclick="selectProduct('video-editing','Video Editing',40000)">
+            Choose Service →
+          </button>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<section class="about section" id="about">
-  <div class="about-inner">
-    <div>
-      <p class="eyebrow">ABOUT ELIJAH TECHNOLOGIES</p>
-      <h2>Built around your<br><span>next big idea.</span></h2>
+<!-- CHECKOUT -->
+
+<section class="checkout-section" id="checkout">
+  <div class="container">
+
+    <div class="checkout-box">
+
+      <div class="checkout-info">
+        <p class="eyebrow">ELIJAH TECHNOLOGIES</p>
+        <h2>Secure Checkout</h2>
+
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Technology products">
+
+        <p>
+          Complete your purchase using our mobile payment checkout.
+          Enter your details and submit your payment request.
+        </p>
+
+        <div class="trust-list">
+          ✓ Secure payment connection<br>
+          ✓ Convenient mobile payment<br>
+          ✓ Customer support<br>
+          ✓ Kampala, Uganda
+        </div>
+      </div>
+
+      <div class="checkout-form">
+
+        <h2>Make Payment</h2>
+        <p class="sub">Complete your details to continue.</p>
+
+        <form id="paymentForm">
+
+          <div class="field">
+            <label for="productName">Selected product</label>
+            <input id="productName" placeholder="Choose a product above" readonly required>
+          </div>
+
+          <div class="field">
+            <label for="customerName">Full Name</label>
+            <input id="customerName" placeholder="Enter your full name" required autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="customerPhone">Mobile Money Phone Number</label>
+            <input id="customerPhone" type="tel" placeholder="2567XXXXXXXX" required autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="customerEmail">Email Address</label>
+            <input id="customerEmail" type="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="paymentAmount">Amount (UGX)</label>
+            <input id="paymentAmount" type="number" readonly required>
+          </div>
+
+          <button class="checkout-button" id="payButton" type="submit" disabled>
+            Choose a Product First
+          </button>
+
+          <div id="paymentStatus" role="status" aria-live="polite"></div>
+
+          <p class="secure-text">🔒 Secure payment processing</p>
+
+        </form>
+
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+  <div class="container about-layout">
+
+    <img class="about-image"
+      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
+      alt="Technology team working together">
+
     <div class="about-copy">
+      <p class="eyebrow">ABOUT US</p>
+
+      <h2>
+        Built around your
+        <span>next big idea.</span>
+      </h2>
+
       <p>
-        We bring technology and creativity together to help solve everyday
-        challenges. Our focus is on useful, reliable solutions.
+        Elijah Technologies brings technology and creativity together
+        to solve everyday challenges.
       </p>
+
+      <p>
+        Our work includes software engineering, website development,
+        computer services, networking, graphic design and digital
+        technology solutions.
+      </p>
+
+      <a href="https://wa.me/256732884216" class="btn btn-gold">
+        Work With Us →
+      </a>
     </div>
+
   </div>
 </section>
 
-<section class="contact section" id="contact">
-  <div class="contact-panel">
-    <div>
-      <p class="eyebrow">START A PROJECT</p>
-      <h2>Let's make it<br><span>happen.</span></h2>
-      <p>Have a question or need a technology solution?</p>
-    </div>
-    <div class="contact-details">
-      <a href="https://wa.me/256732884216" class="contact-link">
-        <small>WHATSAPP / PHONE</small>
-        +256 732 884 216 ↗
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+  <div class="container">
+
+    <p class="eyebrow">LET'S BUILD SOMETHING</p>
+
+    <h2>Let's make it <span>happen.</span></h2>
+
+    <p>Contact Elijah Technologies for professional technology solutions.</p>
+
+    <div class="contact-links">
+      <a class="btn btn-gold" href="https://wa.me/256732884216">
+        WhatsApp Us
       </a>
-      <a href="mailto:elijahnabimanya80@gmail.com" class="contact-link">
-        <small>EMAIL</small>
-        elijahnabimanya80@gmail.com ↗
+
+      <a class="btn btn-outline" href="mailto:elijahnabimanya80@gmail.com">
+        Send Email
       </a>
-      <p class="contact-link">
-        <small>LOCATION</small>
-        Kampala, Uganda
-      </p>
     </div>
+
   </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <a class="brand footer-brand" href="index.html">
-    <span class="brand-mark">E</span>
-    <span>ELIJAH <b>TECHNOLOGIES</b></span>
-  </a>
-  <p>© <span id="year"></span> Elijah Technologies.</p>
-  <a href="#home" class="back-top">Back to top ↑</a>
+  <div class="container footer-inner">
+
+    <a href="#home" class="logo">
+      <span class="logo-icon">E</span>
+      <span>ELIJAH<br><b>TECHNOLOGIES</b></span>
+    </a>
+
+    <p>© <span id="year"></span> Elijah Technologies. All rights reserved.</p>
+
+    <a href="#home" style="color:#f5b82e;font-weight:700">
+      Back to top ↑
+    </a>
+
+  </div>
 </footer>
 
 <script>
-const workerUrl =
+/* NAVIGATION */
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("mainNav").classList.toggle("open");
+});
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mainNav").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* OBPAY CHECKOUT */
+
+const WORKER_URL =
   "https://floral-smoke-e09a.elijahnabimanya80.workers.dev";
 
 const form = document.getElementById("paymentForm");
 const payButton = document.getElementById("payButton");
-const output = document.getElementById("paymentOutput");
+const statusBox = document.getElementById("paymentStatus");
 
-let selected = null;
-
-function makeReference() {
-  return "ELIJAH-" + Date.now();
-}
+let selectedProduct = null;
+let requestInProgress = false;
 
 function selectProduct(id, name, price) {
-  selected = { id, name, price };
 
-  document.getElementById("selectedProduct").textContent =
-    "Selected product: " + name;
+  selectedProduct = {
+    id: id,
+    name: name,
+    price: price
+  };
 
+  document.getElementById("productName").value = name;
   document.getElementById("paymentAmount").value = price;
-  document.getElementById("paymentReference").value = makeReference();
 
   payButton.disabled = false;
-  payButton.textContent = "Pay UGX " + price.toLocaleString();
+  payButton.textContent =
+    "Pay UGX " + price.toLocaleString("en-UG");
 
-  output.textContent = "Product selected. Complete checkout to continue.";
+  statusBox.className = "";
+  statusBox.textContent = "";
 
   document.getElementById("checkout").scrollIntoView({
     behavior: "smooth"
   });
 }
 
+function showPaymentStatus(message) {
+  statusBox.textContent = message;
+  statusBox.className = "show";
+}
+
 form.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
-  if (!selected) {
-    output.textContent = "Please select a product first.";
+  if (requestInProgress) return;
+
+  if (!selectedProduct) {
+    showPaymentStatus("Please select a product before continuing.");
     return;
   }
 
-  const payload = {
-    amount: selected.price,
-    currency: "UGX",
-    phone_number:
-      document.getElementById("customerPhone").value.trim(),
-    customer_name:
-      document.getElementById("customerName").value.trim(),
-    customer_email:
-      document.getElementById("customerEmail").value.trim(),
-    reference:
-      document.getElementById("paymentReference").value.trim()
-  };
+  const name =
+    document.getElementById("customerName").value.trim();
 
-  if (!payload.phone_number ||
-      !payload.customer_name ||
-      !payload.customer_email) {
-    output.textContent = "Please complete all checkout fields.";
+  const phone =
+    document.getElementById("customerPhone").value.trim();
+
+  const email =
+    document.getElementById("customerEmail").value.trim();
+
+  if (!name || !phone || !email) {
+    showPaymentStatus("Please complete all required details.");
     return;
   }
 
-  const confirmed = confirm(
-    "Send a LIVE payment request?\n\n" +
-    "Product: " + selected.name + "\n" +
-    "Amount: UGX " + selected.price.toLocaleString() + "\n" +
-    "Phone: " + payload.phone_number + "\n\n" +
-    "Continue only if the customer is ready to authorize payment."
+  const reference =
+    "ELIJAH-" + Date.now();
+
+  const confirmed = window.confirm(
+    "You are about to request a payment of UGX " +
+    selectedProduct.price.toLocaleString("en-UG") +
+    " for " + selectedProduct.name +
+    ".\n\nPhone: " + phone +
+    "\n\nContinue only if the customer is ready to authorize payment."
   );
 
   if (!confirmed) return;
 
+  const payload = {
+    amount: selectedProduct.price,
+    currency: "UGX",
+    phone_number: phone,
+    customer_name: name,
+    customer_email: email,
+    reference: reference
+  };
+
+  requestInProgress = true;
   payButton.disabled = true;
-  payButton.textContent = "Sending payment request...";
-  output.textContent = "Contacting payment service...";
+  payButton.textContent = "Processing payment...";
+
+  showPaymentStatus(
+    "Your payment request is being processed. Please wait..."
+  );
 
   try {
-    const response = await fetch(workerUrl + "/api/collect", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
 
-    const raw = await response.text();
-    let data;
+    const response = await fetch(
+      WORKER_URL + "/api/collect",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    let result = {};
 
     try {
-      data = JSON.parse(raw);
+      result = await response.json();
     } catch {
-      data = raw;
+      result = {};
     }
 
-    output.textContent = JSON.stringify({
-      http_status: response.status,
-      product: selected.name,
-      reference: payload.reference,
-      response: data
-    }, null, 2);
+    /*
+      Do not display raw API responses to customers.
+      A successful HTTP response alone does not prove payment.
+    */
 
-    if (response.ok) {
-      output.textContent +=
-        "\n\nCollection request submitted. This does NOT prove payment succeeded. Verify the transaction with OBPAY before fulfilling the order.";
+    if (!response.ok || result.success === false || result.error) {
+
+      showPaymentStatus(
+        "We could not initiate your payment. Please check your details " +
+        "or contact Elijah Technologies before trying again."
+      );
+
+    } else {
+
+      showPaymentStatus(
+        "Your payment request has been submitted. Please check your phone " +
+        "and follow the mobile payment instructions. Your order will only " +
+        "be confirmed after payment verification."
+      );
+
     }
 
   } catch (error) {
-    output.textContent =
-      "Payment request could not be completed.\n\n" +
-      "Check Worker availability and CORS settings.\n\n" +
-      String(error);
+
+    showPaymentStatus(
+      "We could not connect to the payment service. Please contact " +
+      "Elijah Technologies before trying again."
+    );
 
   } finally {
-    payButton.disabled = false;
-    payButton.textContent = "Submit payment again only after checking transaction status";
-  }
-});
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+    requestInProgress = false;
+    payButton.disabled = false;
+
+    payButton.textContent =
+      "Submit Payment Request";
+
+  }
+
+});
 </script>
 
 </body>
